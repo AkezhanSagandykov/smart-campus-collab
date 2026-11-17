@@ -9,17 +9,17 @@ export interface ExplainAdapter {
 // Task #03 — mock adapter: builds the explanation only from the structured data.
 export class MockExplainAdapter implements ExplainAdapter {
   async explain(_system: string, _user: string, ctx: ExplainContext): Promise<string> {
-    const { room, now, requested, conflictingBooking } = ctx
+    const { room, now, requested, conflictingBooking, limits } = ctx
     const slot = `${requested.start}–${requested.end}`
     switch (ctx.reasonCode) {
       case 'AVAILABLE':
         return `Available: ${room} is free for ${slot}, and the request follows all booking rules.`
       case 'INVALID_INTERVAL':
-        return `Unavailable: ${slot} is not a valid interval. The start must be before the end, within 00:00–24:00.`
+        return `Unavailable: ${slot} is not a valid interval. The start must be before the end, within ${limits.dayStart}–${limits.dayEnd}.`
       case 'NOT_AFTER_NOW':
         return `Unavailable: the start time ${requested.start} is not after the current time ${now}, so it cannot be booked.`
       case 'TOO_LONG':
-        return `Unavailable: ${slot} is longer than the 120-minute limit. Try a shorter slot.`
+        return `Unavailable: ${slot} is longer than the ${limits.maxDurationMinutes}-minute limit. Try a shorter slot.`
       case 'ROOM_BLOCKED':
         return `Unavailable: ${room} is blocked, so new bookings are not accepted right now.`
       case 'OVERLAP':

@@ -42,6 +42,7 @@ describe('structured context (Task #04)', () => {
       decision: 'UNAVAILABLE',
       reasonCode: 'OVERLAP',
       conflictingBooking: { start: '10:00', end: '11:00' },
+      limits: { maxDurationMinutes: 120, dayStart: '00:00', dayEnd: '24:00' },
     })
     expect(buildUserMessage(ctx)).not.toContain('Group study')
   })

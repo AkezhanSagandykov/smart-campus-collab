@@ -1,4 +1,4 @@
-import type { AvailabilityResult, ReasonCode, Room } from '../booking'
+import { DAY_END, MAX_DURATION, type AvailabilityResult, type ReasonCode, type Room } from '../booking'
 import type { ParsedRequest } from '../validation'
 import { formatMinutes } from '../time'
 
@@ -11,6 +11,8 @@ export type ExplainContext = {
   decision: 'AVAILABLE' | 'UNAVAILABLE'
   reasonCode: ReasonCode
   conflictingBooking?: { start: string; end: string }
+  // Rule values come from booking.ts so the explanation cannot drift from the checker.
+  limits: { maxDurationMinutes: number; dayStart: string; dayEnd: string }
 }
 
 export function buildExplainContext(
@@ -24,6 +26,11 @@ export function buildExplainContext(
     requested: { start: formatMinutes(request.start), end: formatMinutes(request.end) },
     decision: result.available ? 'AVAILABLE' : 'UNAVAILABLE',
     reasonCode: result.reason,
+    limits: {
+      maxDurationMinutes: MAX_DURATION,
+      dayStart: formatMinutes(0),
+      dayEnd: formatMinutes(DAY_END),
+    },
   }
   if (result.conflict) {
     ctx.conflictingBooking = {
