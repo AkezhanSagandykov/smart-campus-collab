@@ -122,3 +122,73 @@ button:disabled {
     grid-template-columns: 1fr;
   }
 }
+
+/* Practice #11 — Explain availability */
+.tag {
+  margin: 0 0 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  text-transform: uppercase;
+}
+
+.tag-confirmed {
+  color: #3d4451;
+}
+
+.explain-row {
+  margin-top: 12px;
+}
+
+.input-error {
+  border-left: 6px solid #b26a00;
+  background: #fff8ec;
+}
+
+.input-error p {
+  margin: 0;
+}
+
+.explanation {
+  background: #f6f3ff;
+  border: 1px dashed #7b61d6;
+}
+
+.explanation .tag-ai {
+  color: #5a3fc0;
+}
+
+.explanation.fallback {
+  background: #f4f5f7;
+  border-color: #8a909c;
+}
+
+.explanation.fallback .tag-ai {
+  color: #5b6270;
+}
+
+.explanation-text {
+  margin: 0;
+  font-style: italic;
+}
+
+.demo {
+  background: transparent;
+  border-style: dashed;
+}
+
+.demo label {
+  display: grid;
+  gap: 6px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.demo select {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid #c9ced8;
+  border-radius: 8px;
+  max-width: 320px;
+}
