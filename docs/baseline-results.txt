@@ -1,0 +1,17 @@
+Baseline (checkpoint commit "baseline"), 2026-11-17
+
+$ npm test
+ Test Files  1 passed (1)
+      Tests  9 passed (9)
+
+$ npm run build
+ tsc -b && vite build — success (✓ built)
+
+$ npm run lint
+ oxlint — 0 warnings, 0 errors (exit code 0)
+
+Identified:
+- Availability function: src/booking.ts -> checkAvailability(room, start, end, now)
+- UI component:          src/App.tsx
+- Repository instructions: AGENTS.md
+- Scope: one room (A101), fictional bookings in src/data.ts, no login, no database

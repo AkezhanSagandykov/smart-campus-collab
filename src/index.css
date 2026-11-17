@@ -1,0 +1,124 @@
+:root {
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: #1c1f24;
+  background: #f4f5f7;
+  line-height: 1.45;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+}
+
+.page {
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 24px 16px 48px;
+  display: grid;
+  gap: 16px;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.6rem;
+}
+
+h2 {
+  margin: 0 0 8px;
+  font-size: 1.05rem;
+}
+
+.subtitle,
+.hint {
+  margin: 4px 0 0;
+  color: #5b6270;
+  font-size: 0.92rem;
+}
+
+.card {
+  background: #fff;
+  border: 1px solid #e1e4ea;
+  border-radius: 12px;
+  padding: 16px;
+}
+
+.bookings {
+  margin: 0 0 12px;
+  padding-left: 18px;
+}
+
+.toggle {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  font-size: 0.92rem;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  margin: 12px 0 16px;
+}
+
+.fields label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.fields input {
+  font: inherit;
+  font-weight: 400;
+  padding: 8px 10px;
+  border: 1px solid #c9ced8;
+  border-radius: 8px;
+  min-width: 0;
+}
+
+button {
+  font: inherit;
+  font-weight: 600;
+  padding: 10px 16px;
+  border-radius: 8px;
+  border: 1px solid #1f4fd1;
+  background: #1f4fd1;
+  color: #fff;
+  cursor: pointer;
+}
+
+button.secondary {
+  background: #fff;
+  color: #1f4fd1;
+}
+
+button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.status.ok {
+  border-left: 6px solid #1b8a4a;
+}
+
+.status.bad {
+  border-left: 6px solid #c62828;
+}
+
+.status h2 {
+  font-size: 1.3rem;
+}
+
+.status p {
+  margin: 0;
+}
+
+@media (max-width: 480px) {
+  .fields {
+    grid-template-columns: 1fr;
+  }
+}
