@@ -1,0 +1,38 @@
+# Baseline test run (before any Practice #13 change)
+# date: 2026-12-01 19:36 +0500  node: v22.23.4  npm: 10.9.9  commit: 9a0ec9c
+
+$ npm test
+
+> smart-campus@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /home/claude/p13/smart-campus-collab
+
+
+ Test Files  4 passed (4)
+      Tests  53 passed (53)
+   Start at  19:36:54
+   Duration  510ms (transform 48%, tests 25%, import 21%, worker 6%)
+
+[exit code: 0]
+
+$ npm run build
+✓ 25 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.48 kB │ gzip:  0.32 kB
+dist/assets/index-BgMob7-d.css    1.95 kB │ gzip:  0.82 kB
+dist/assets/index-B8sGtCQ4.js   229.27 kB │ gzip: 72.44 kB
+
+✓ built in 139ms
+
+$ npm run lint
+
+> smart-campus@0.0.0 lint
+> oxlint
+
+
+$ npm run lint
+> oxlint
+[exit code: 0, no warnings or errors printed]

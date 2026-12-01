@@ -1,0 +1,12 @@
+# .gitignore check (2026-12-01 19:37 +0500): every path below must be ignored
+.gitignore:27:.env	.env
+.gitignore:28:.env.*	.env.local
+.gitignore:31:*.key	secret.key
+.gitignore:10:node_modules	node_modules/react/package.json
+.gitignore:11:dist	dist/y
+.gitignore:35:coverage	coverage/x
+
+$ git status --porcelain --ignored=no (after creating the files above; only the intended changes show)
+ M .gitignore
+ M README.md
+?? .github/
