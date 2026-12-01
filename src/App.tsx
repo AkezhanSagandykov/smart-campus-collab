@@ -3,18 +3,10 @@ import { checkAvailability, type AvailabilityResult } from './booking'
 import { ROOM } from './data'
 import { formatMinutes } from './time'
 import { parseRequest, type ParsedRequest } from './validation'
+import { describeResult } from './messages'
 import { buildExplainContext } from './explain/context'
 import { ADAPTER_MODES, createAdapter, type AdapterMode } from './explain/demoAdapters'
 import { explainAvailability, type Explanation } from './explain/explainService'
-
-const MESSAGES: Record<AvailabilityResult['reason'], string> = {
-  AVAILABLE: 'The room is free for this interval.',
-  INVALID_INTERVAL: 'Use 0 ≤ start < end ≤ 1440 (whole minutes).',
-  NOT_AFTER_NOW: 'The start must be after the current time.',
-  TOO_LONG: 'Bookings can be at most 120 minutes.',
-  ROOM_BLOCKED: 'This room is blocked.',
-  OVERLAP: 'The interval overlaps an existing booking.',
-}
 
 type Checked = { request: ParsedRequest; result: AvailabilityResult }
 
@@ -137,7 +129,7 @@ export default function App() {
           <h2>{checked.result.available ? 'Available' : 'Unavailable'}</h2>
           <p>
             {formatMinutes(checked.request.start)}–{formatMinutes(checked.request.end)} ·{' '}
-            {MESSAGES[checked.result.reason]}
+            {describeResult(checked.request, checked.result)}
           </p>
           <div className="explain-row">
             <button type="button" className="secondary" onClick={handleExplain} disabled={explaining}>
