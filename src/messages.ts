@@ -15,12 +15,14 @@ export const MESSAGES: Record<ReasonCode, string> = {
 
 export function describeResult(request: ParsedRequest, result: AvailabilityResult): string {
   if (result.reason === 'TOO_LONG') {
-    // Issue #1: say how long the request is and how to fix it. The limit comes from booking.ts.
+    // Issue #1: say how long the request is and how to fix its length. The limit comes from booking.ts.
     // The interval itself is already shown next to the message, so it is not repeated here.
+    // The suggested end only fixes the length; the shorter interval may still overlap a booking
+    // (AI review TEST-1), so the user is asked to check again rather than told it is free.
     const { start, end } = request
     return (
       `Bookings can be at most ${MAX_DURATION} minutes, but this request is ${end - start} minutes. ` +
-      `Choose an end time no later than ${formatMinutes(start + MAX_DURATION)}.`
+      `To stay within the limit, end no later than ${formatMinutes(start + MAX_DURATION)} and check again.`
     )
   }
   return MESSAGES[result.reason]

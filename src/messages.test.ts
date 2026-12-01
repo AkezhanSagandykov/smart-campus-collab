@@ -27,24 +27,44 @@ describe('duration boundaries (AC2, AC6)', () => {
     expect(message).toBe('The room is free for this interval.')
   })
 
-  it('121 minutes is rejected, and the message gives the limit, the requested length and the latest valid end', () => {
+  it('121 minutes is rejected, and the message gives the limit, the requested length and the latest end within the limit', () => {
     const { result, message } = check(960, 1081)
     expect(result).toEqual({ available: false, reason: 'TOO_LONG' })
     expect(message).toBe(
       'Bookings can be at most 120 minutes, but this request is 121 minutes. ' +
-        'Choose an end time no later than 18:00.',
+        'To stay within the limit, end no later than 18:00 and check again.',
     )
   })
 
-  it('the 121-minute message also works where the request overlaps a booking (duration is checked first)', () => {
-    const { result, message } = check(540, 661)
+  it('for a 121-minute request that also overlaps a booking, the message fixes only the length', () => {
+    const { result, message } = check(540, 661) // duration is checked before overlap
     expect(result.reason).toBe('TOO_LONG')
     expect(message).toContain('this request is 121 minutes.')
-    expect(message).toContain('no later than 11:00')
+    expect(message).toContain('end no later than 11:00 and check again')
+    // AI review TEST-1: the shortened interval is not promised to be free; here it overlaps 10:00–11:00.
+    expect(check(540, 660).result.reason).toBe('OVERLAP')
+  })
+
+  it('the suggested end always brings a too-long request within the limit', () => {
+    for (let start = 481; start + 121 <= 1440; start += 37) {
+      const { result, message } = check(start, start + 121)
+      expect(result.reason).toBe('TOO_LONG')
+      const suggested = message.match(/no later than (\d\d):(\d\d)/)
+      expect(suggested).not.toBeNull()
+      const suggestedEnd = Number(suggested![1]) * 60 + Number(suggested![2])
+      expect(suggestedEnd).toBe(start + 120)
+      expect(check(start, suggestedEnd).result.reason).not.toBe('TOO_LONG')
+    }
   })
 })
 
-describe('retests: other decisions are unchanged (AC3, AC4, AC5)', () => {
+describe('retests: other decisions are unchanged (AC1, AC3, AC4, AC5)', () => {
+  it('a start that is not after the current time is rejected (AI review TEST-3)', () => {
+    const { result, message } = check(480, 540)
+    expect(result).toEqual({ available: false, reason: 'NOT_AFTER_NOW' })
+    expect(message).toBe('The start must be after the current time.')
+  })
+
   it('an overlapping interval is unavailable', () => {
     const { result, message } = check(630, 690)
     expect(result.reason).toBe('OVERLAP')
