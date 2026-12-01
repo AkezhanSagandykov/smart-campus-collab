@@ -1,0 +1,37 @@
+# Full run AFTER the fix and the AI-review changes (branch fix/duration-feedback)
+# date: 2026-12-01 19:44 +0500
+
+$ npx vitest run src/messages.test.ts --reporter=verbose
+ ✓ src/messages.test.ts > duration boundaries (AC2, AC6) > 0 minutes is rejected as an invalid interval with the existing message 2ms
+ ✓ src/messages.test.ts > duration boundaries (AC2, AC6) > exactly 120 minutes is available 0ms
+ ✓ src/messages.test.ts > duration boundaries (AC2, AC6) > 121 minutes is rejected, and the message gives the limit, the requested length and the latest end within the limit 0ms
+ ✓ src/messages.test.ts > duration boundaries (AC2, AC6) > for a 121-minute request that also overlaps a booking, the message fixes only the length 0ms
+ ✓ src/messages.test.ts > duration boundaries (AC2, AC6) > the suggested end always brings a too-long request within the limit 1ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC1, AC3, AC4, AC5) > a start that is not after the current time is rejected (AI review TEST-3) 0ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC1, AC3, AC4, AC5) > an overlapping interval is unavailable 0ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC1, AC3, AC4, AC5) > a blocked room is unavailable 0ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC1, AC3, AC4, AC5) > adjacent intervals (touching a booking) are available 1ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC1, AC3, AC4, AC5) > existing bookings remain unchanged after all checks 0ms
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+[exit code: 0]
+
+$ npm test
+ Test Files  5 passed (5)
+      Tests  63 passed (63)
+[exit code: 0]
+
+$ npm run build
+dist/index.html                   0.48 kB │ gzip:  0.32 kB
+dist/assets/index-BgMob7-d.css    1.95 kB │ gzip:  0.82 kB
+dist/assets/index-CDgELYAp.js   229.52 kB │ gzip: 72.51 kB
+✓ built in 153ms
+[exit code: 0]
+
+$ npm run lint
+> smart-campus@0.0.0 lint
+> oxlint
+[exit code: 0]
+
+$ git diff --stat p13-baseline -- src/booking.ts src/data.ts   (must be empty: booking rules and data unchanged)
+[end of diff]
