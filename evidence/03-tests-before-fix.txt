@@ -1,0 +1,44 @@
+# Regression tests run BEFORE the fix (branch fix/duration-feedback at a34591d + the new src/messages.test.ts)
+# date: 2026-12-01 19:39 +0500
+$ npx vitest run src/messages.test.ts --reporter=verbose
+ RUN  v5.1.0 /home/claude/p13/smart-campus-collab
+ ✓ src/messages.test.ts > duration boundaries (AC2, AC6) > 0 minutes is rejected as an invalid interval with the existing message 2ms
+ ✓ src/messages.test.ts > duration boundaries (AC2, AC6) > exactly 120 minutes is available 0ms
+ × src/messages.test.ts > duration boundaries (AC2, AC6) > 121 minutes is rejected, and the message gives the limit, the requested length and the latest valid end 4ms
+   → expected 'Bookings can be at most 120 minutes.' to be 'Bookings can be at most 120 minutes, …' // Object.is equality
+ × src/messages.test.ts > duration boundaries (AC2, AC6) > the 121-minute message also works where the request overlaps a booking (duration is checked first) 1ms
+   → expected 'Bookings can be at most 120 minutes.' to contain 'this request is 121 minutes.'
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC3, AC4, AC5) > an overlapping interval is unavailable 0ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC3, AC4, AC5) > a blocked room is unavailable 0ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC3, AC4, AC5) > adjacent intervals (touching a booking) are available 0ms
+ ✓ src/messages.test.ts > retests: other decisions are unchanged (AC3, AC4, AC5) > existing bookings remain unchanged after all checks 0ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/messages.test.ts > duration boundaries (AC2, AC6) > 121 minutes is rejected, and the message gives the limit, the requested length and the latest valid end
+AssertionError: expected 'Bookings can be at most 120 minutes.' to be 'Bookings can be at most 120 minutes, …' // Object.is equality
+Expected: "Bookings can be at most 120 minutes, but this request is 121 minutes. Choose an end time no later than 18:00."
+Received: "Bookings can be at most 120 minutes."
+ ❯ src/messages.test.ts:33:21
+     31|     const { result, message } = check(960, 1081)
+     32|     expect(result).toEqual({ available: false, reason: 'TOO_LONG' })
+     33|     expect(message).toBe(
+       |                     ^
+     34|       'Bookings can be at most 120 minutes, but this request is 121 mi…
+     35|         'Choose an end time no later than 18:00.',
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+ FAIL  src/messages.test.ts > duration boundaries (AC2, AC6) > the 121-minute message also works where the request overlaps a booking (duration is checked first)
+AssertionError: expected 'Bookings can be at most 120 minutes.' to contain 'this request is 121 minutes.'
+Expected: "this request is 121 minutes."
+Received: "Bookings can be at most 120 minutes."
+ ❯ src/messages.test.ts:42:21
+     40|     const { result, message } = check(540, 661)
+     41|     expect(result.reason).toBe('TOO_LONG')
+     42|     expect(message).toContain('this request is 121 minutes.')
+       |                     ^
+     43|     expect(message).toContain('no later than 11:00')
+     44|   })
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+ Test Files  1 failed (1)
+      Tests  2 failed | 6 passed (8)
+   Start at  19:39:24
+   Duration  133ms (transform 52%, tests 21%, import 20%, worker 6%)
+[exit code: 1]
